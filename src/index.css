@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold-400: #f2d26d;
+  --color-gold-500: #d4af37; /* Metallic Gold */
+  --color-gold-600: #b59223;
+  --color-gold-700: #8c6e12;
+  --color-gold-900: #423202;
+
+  --color-bronze-500: #cd7f32;
+  --color-neutral-925: #0a0a0d;
+  --color-neutral-950: #050507;
+
+  --font-display: 'Cinzel', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: #fafafb;
+    color: #1c1c1e;
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+  }
+
+  /* Custom high-end scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #fafafb;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d4d4d8;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a1a1aa;
+  }
+}
+
+/* Custom premium classes and utilities */
+.luxury-glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.luxury-glass-light {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.luxury-text-gradient {
+  background: linear-gradient(135deg, #1c1c1e 30%, #52525b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-text-gradient {
+  background: linear-gradient(135deg, #f2d26d 0%, #d4af37 50%, #aa841c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.metallic-border {
+  border-image: linear-gradient(to right, #e4e4e7, #d4af37, #a1a1aa, #d4af37, #e4e4e7) 1;
+}
+
+/* Animated Border Glow */
+@keyframes borderGlow {
+  0%, 100% {
+    border-color: rgba(212, 175, 55, 0.15);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.03);
+  }
+  50% {
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.1);
+  }
+}
+
+.glow-border-animate {
+  animation: borderGlow 6s infinite ease-in-out;
+}
+
+/* Smooth cursor glow backdrop */
+.cursor-glow {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0) 70%);
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  mix-blend-mode: multiply;
+}
+
+.light-cursor-glow {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.04) 0%, rgba(59, 130, 246, 0) 70%);
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+}
