@@ -13,7 +13,7 @@ export const ProductDetail: React.FC = () => {
   const { addToCart, setIsOpen: setCartOpen, addToast } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
 
-  // Find targeted watch
+
   const watch = useMemo(() => mockWatches.find((w) => w.id === id), [id]);
 
   if (!watch) {
@@ -32,17 +32,14 @@ export const ProductDetail: React.FC = () => {
     );
   }
 
-  // Configuration States (initialized to defaults of the chosen watch)
   const [selectedDial, setSelectedDial] = useState<DialColor>(watch.defaultDial);
   const [selectedCase, setSelectedCase] = useState<CaseMaterial>(watch.defaultCase);
   const [selectedStrap, setSelectedStrap] = useState<StrapMaterial>(watch.defaultStrap);
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState<'details' | 'specs' | 'reviews'>('details');
 
-  // Interactive 3D vs 2D Schematic mode toggle
   const [viewMode] = useState<'3d' | 'schematic'>('3d');
 
-  // Local reviews input state
   const [reviewsList, setReviewsList] = useState<Review[]>(watch.reviews);
   const [reviewName, setReviewName] = useState('');
   const [reviewRating, setReviewRating] = useState(5);
@@ -50,7 +47,7 @@ export const ProductDetail: React.FC = () => {
 
   const isLiked = isInWishlist(watch.id);
 
-  // List related watches
+ 
   const relatedWatches = useMemo(() => {
     return mockWatches.filter((w) => w.id !== watch.id).slice(0, 3);
   }, [watch.id]);
@@ -84,7 +81,7 @@ export const ProductDetail: React.FC = () => {
     <div className="min-h-screen bg-neutral-50 text-neutral-900 pt-24 pb-16 px-6 md:px-12 font-sans relative">
       <div className="absolute top-0 left-0 w-full h-[50vh] bg-[radial-gradient(circle_at_50%_0%,rgba(212,175,55,0.02)_0%,transparent_60%)] pointer-events-none" />
 
-      {/* Breadcrumbs */}
+      
       <div className="max-w-7xl mx-auto flex items-center gap-1.5 text-[9px] uppercase tracking-[0.25em] text-neutral-500 mb-8 text-left z-10 relative">
         <Link to="/" className="hover:text-neutral-900 transition-colors">Boutique</Link>
         <ChevronRight size={10} className="text-neutral-350" />
@@ -95,11 +92,11 @@ export const ProductDetail: React.FC = () => {
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 relative z-10">
         
-        {/* Left Side: 3D Configurator Viewer Area (7 columns) */}
+        
         <div className="lg:col-span-7 flex flex-col gap-6">
           <div className="h-[450px] sm:h-[550px] relative bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_0%,transparent_75%)] rounded-lg border border-neutral-200 overflow-hidden flex items-center justify-center bg-white">
             
-            {/* View Mode Switching */}
+            
          {viewMode === '3d' ? (
   <img
     src={watch.image}
@@ -107,9 +104,9 @@ export const ProductDetail: React.FC = () => {
     className="w-full h-full object-contain p-8"
   />
 ) : (
-              // 2D schematic look (blueprinted style / wireframes overlay)
+             
               <div className="w-full h-full p-8 flex flex-col justify-between text-left font-mono relative bg-neutral-100/50">
-                {/* Blueprint lines background overlay */}
+                
                 <div className="absolute inset-0 bg-[linear-gradient(to_right,#e5e5e5_1px,transparent_1px),linear-gradient(to_bottom,#e5e5e5_1px,transparent_1px)] bg-[size:20px_20px] opacity-40 pointer-events-none" />
                 <div className="relative z-10 text-[9px] uppercase text-gold-600 tracking-[0.2em] font-sans">
                   Manufacture Blueprint // Calibre {watch.specs.movement.split(' ').slice(1,2)}
@@ -147,10 +144,10 @@ export const ProductDetail: React.FC = () => {
          
         </div>
 
-        {/* Right Side: Configuration selectors & specs (5 columns) */}
+        
         <div className="lg:col-span-5 text-left flex flex-col justify-between space-y-8">
           
-          {/* Title & Metadata */}
+          
           <div className="space-y-4">
             <div>
               <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-gold-600 block mb-1">
@@ -184,13 +181,13 @@ export const ProductDetail: React.FC = () => {
             </p>
           </div>
 
-          {/* WATCH BUILDER / CUSTOMIZER ACCORDION */}
+          
           <div className="border-t border-b border-neutral-200 py-6 space-y-6">
             <h3 className="text-xs uppercase tracking-widest font-bold text-neutral-800 flex items-center gap-1.5 mb-4">
               <span>{t.product.customizerTitle}</span>
             </h3>
 
-            {/* 1. Case material select */}
+            
             <div className="space-y-2">
               <span className="text-[10px] uppercase text-neutral-505 tracking-widest font-semibold">
                 {t.product.caseMaterial}: <span className="text-neutral-800">{t.product.materials[selectedCase]}</span>
@@ -212,7 +209,7 @@ export const ProductDetail: React.FC = () => {
               </div>
             </div>
 
-            {/* 2. Dial Color select */}
+            
             <div className="space-y-2">
               <span className="text-[10px] uppercase text-neutral-505 tracking-widest font-semibold">
                 {t.product.dialColor}: <span className="text-neutral-800">{t.product.dials[selectedDial]}</span>
@@ -234,7 +231,7 @@ export const ProductDetail: React.FC = () => {
               </div>
             </div>
 
-            {/* 3. Strap Select */}
+            
             <div className="space-y-2">
               <span className="text-[10px] uppercase text-neutral-505 tracking-widest font-semibold">
                 {t.product.strapType}: <span className="text-neutral-800">{t.product.straps[selectedStrap]}</span>
@@ -257,7 +254,7 @@ export const ProductDetail: React.FC = () => {
             </div>
           </div>
 
-          {/* Quantity selector and Cart controls */}
+          
           <div className="space-y-4">
             <div className="flex items-center gap-4">
               <div className="flex items-center border border-neutral-200 rounded bg-white">
@@ -292,9 +289,9 @@ export const ProductDetail: React.FC = () => {
         </div>
       </div>
 
-      {/* TABS FOR DETAILS, SPECS, AND REVIEWS */}
+      
       <section className="max-w-7xl mx-auto mt-24 border-t border-neutral-200 pt-10 text-left">
-        {/* Tab Headers */}
+        
         <div className="flex border-b border-neutral-200 pb-2 gap-8 mb-8">
           {(['details', 'specs', 'reviews'] as const).map((tab) => (
             <button
@@ -312,9 +309,9 @@ export const ProductDetail: React.FC = () => {
           ))}
         </div>
 
-        {/* Tab Contents */}
+        
         <div className="min-h-[200px]">
-          {/* Details */}
+          
           {activeTab === 'details' && (
             <div className="max-w-3xl space-y-4">
               <p className="text-xs sm:text-sm text-neutral-650 leading-relaxed tracking-widest font-sans">
@@ -323,7 +320,7 @@ export const ProductDetail: React.FC = () => {
             </div>
           )}
 
-{/* Specifications */}
+
 {activeTab === 'specs' && (
   <div className="max-w-2xl grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-12 text-xs uppercase tracking-wider text-neutral-650 font-sans border border-neutral-250 p-8 rounded bg-white/50 backdrop-blur">
     <div className="flex justify-between gap-4 border-b border-neutral-100 pb-2">
@@ -361,10 +358,10 @@ export const ProductDetail: React.FC = () => {
   </div>
 )}
 
-          {/* Reviews list & guestbook submission form */}
+          
           {activeTab === 'reviews' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-              {/* Form Guestbook */}
+              
               <div className="lg:col-span-5 p-6 rounded bg-white/60 border border-neutral-200 luxury-glass">
                 <h3 className="text-xs uppercase tracking-widest font-bold text-neutral-850 mb-6">
                   {t.product.writeReview}
@@ -422,7 +419,7 @@ export const ProductDetail: React.FC = () => {
                 </form>
               </div>
 
-              {/* Reviews list */}
+              
               <div className="lg:col-span-7 space-y-6">
                 {reviewsList.length === 0 ? (
                   <p className="text-xs uppercase tracking-widest text-neutral-500 font-sans">
@@ -465,7 +462,7 @@ export const ProductDetail: React.FC = () => {
         </div>
       </section>
 
-      {/* RELATED TIMEPIECES */}
+      
       <section className="max-w-7xl mx-auto mt-24 border-t border-neutral-200 pt-10 text-left">
         <h3 className="text-xs uppercase tracking-[0.25em] font-bold text-neutral-800 mb-8">
           {t.product.relatedProducts}
@@ -486,7 +483,7 @@ export const ProductDetail: React.FC = () => {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
 
-                  {/* Actions overlay button */}
+                  
                   <div className="absolute inset-0 bg-neutral-900/5 group-hover:bg-neutral-900/15 z-10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <Link
                       to={`/product/${rel.id}`}
